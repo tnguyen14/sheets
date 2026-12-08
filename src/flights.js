@@ -61,13 +61,13 @@ export async function getPendingTrips() {
 }
 
 /**
- * Extract a 4-digit year from a trip's "Flight date".
+ * Extract a 4-digit year from a trip's "Date".
  * @param {Record<string, any>} trip
  * @return {string|null}
  */
 function getTripYear(trip) {
-  const flightDate = trip["Flight date"];
-  const match = flightDate.match(/\b(?:19|20)\d{2}\b/);
+  const date = trip["Date"];
+  const match = date.match(/\b(?:19|20)\d{2}\b/);
   return match ? match[0] : null;
 }
 
