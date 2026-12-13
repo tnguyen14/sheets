@@ -61,6 +61,42 @@ export async function getPendingTrips() {
 }
 
 /**
+ * Get route miles between airport pairs from the Miles tab. Reads the
+ * Origin, Destination and Miles columns by header name and skips rows where
+ * any of them is empty, so the list grows as rows are added to the sheet.
+ * Miles is returned as a number when it parses as one, otherwise as the
+ * sheet's text, so the page can point out the row to fix.
+ * @return {Promise<{from: string, to: string, miles: number|string}[]>}
+ */
+export async function getRouteMiles() {
+  const rows = await sheets.getRangeValues(
+    config.spreadsheetId,
+    `${config.miles.sheetName}!${config.miles.columnRange}`,
+  );
+  if (rows.length === 0) {
+    return [];
+  }
+  const [headers, ...dataRows] = rows;
+  const [from, to, miles] = ["Origin", "Destination", "Miles"].map((header) =>
+    headers.indexOf(header),
+  );
+  if (from < 0 || to < 0 || miles < 0) {
+    return [];
+  }
+  return dataRows
+    .filter((row) => [from, to, miles].every((i) => isNonEmpty(row[i])))
+    .map((row) => {
+      const text = String(row[miles]).trim();
+      const number = Number(text.replace(/,/g, ""));
+      return {
+        from: String(row[from]).trim().toUpperCase(),
+        to: String(row[to]).trim().toUpperCase(),
+        miles: Number.isFinite(number) ? number : text,
+      };
+    });
+}
+
+/**
  * Extract a 4-digit year from a trip's "Date".
  * @param {Record<string, any>} trip
  * @return {string|null}

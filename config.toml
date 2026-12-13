@@ -14,6 +14,10 @@ spreadsheetId = "1VvW86ZhMbxi4ns8wL9egvNWYllZ6q4g5wE8va7ge6qI" # Flights
 sheetName = "Trips"
 columnRange = "A:S"
 requiredColumns = ["Date", "Airline", "From", "To", "Sched. Dep."]
+[flights.miles]
+# Route miles between airport pairs: Origin, Destination, Miles.
+sheetName = "Miles"
+columnRange = "A:C"
 
 [schwab]
 spreadsheetId = "1WHixY8wj6iXj0I29dmJwZwPANhpevXj6QjIz5u5iyRs" # Personal

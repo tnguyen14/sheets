@@ -9,9 +9,16 @@ import { parse as parseToml } from "smol-toml";
  */
 
 /**
+ * @typedef {Object} Miles
+ * @property {string} sheetName
+ * @property {string} columnRange - Origin, Destination and Miles columns
+ */
+
+/**
  * @typedef {Object} Flights
  * @property {string} spreadsheetId
  * @property {Trips} trips
+ * @property {Miles} miles
  */
 
 /**

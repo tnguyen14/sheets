@@ -1,6 +1,10 @@
 import fastifyServer from "@tridnguyen/fastify-server";
 import * as sheets from "./sheets.js";
-import { getCompletedTrips, getPendingTrips } from "./flights.js";
+import {
+  getCompletedTrips,
+  getPendingTrips,
+  getRouteMiles,
+} from "./flights.js";
 import { getSchwabData } from "./schwab.js";
 import { config } from "./config.js";
 
@@ -217,6 +221,17 @@ server.get(
   },
   async (request, reply) => {
     return getPendingTrips();
+  },
+);
+
+server.get(
+  "/flights/miles",
+  {
+    preHandler: (request, reply) =>
+      checkPrivateAccess(request, reply, config.flights.spreadsheetId),
+  },
+  async () => {
+    return getRouteMiles();
   },
 );
 
