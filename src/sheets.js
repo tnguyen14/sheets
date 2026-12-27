@@ -51,6 +51,11 @@ export async function hasReadAccess(fileId, email) {
   );
 }
 
+// The parts of a spreadsheet that are used. Everything else, mostly each cell's
+// formatting, makes the response of a big spreadsheet too large to handle.
+const SPREADSHEET_FIELDS =
+  "properties.title,sheets(properties(sheetId,title),tables,data.rowData.values.effectiveValue)";
+
 /**
  * @param {string} [spreadsheetId] - ID of the spreadsheet to get (optional)
  * @return {Promise<Spreadsheet>}
@@ -64,6 +69,7 @@ export async function getSpreadsheet(spreadsheetId) {
       auth,
       spreadsheetId,
       includeGridData: true,
+      fields: SPREADSHEET_FIELDS,
     })
   ).data;
 
