@@ -73,7 +73,6 @@ export async function getSpreadsheet(spreadsheetId) {
     })
   ).data;
 
-  // To see how close big spreadsheets get to the service's memory limit.
   const rows = (spreadsheet.sheets ?? []).flatMap(
     (sheet) => sheet.data?.[0]?.rowData ?? [],
   );
@@ -83,7 +82,6 @@ export async function getSpreadsheet(spreadsheetId) {
       spreadsheetId,
       rows: rows.length,
       cells: rows.reduce((n, row) => n + (row.values?.length ?? 0), 0),
-      memoryMiB: Math.round(process.memoryUsage().rss / 2 ** 20),
     }),
   );
 
